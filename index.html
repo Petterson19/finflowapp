@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finflow - Inteligência Financeira e Controle de Extratos</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- External Libraries (CDN) -->
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="theme-dark">
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- App Container -->
+    <div id="app">
+        <!-- ================= LANDING PAGE ================= -->
+        <section id="landing-page" class="view-section active">
+            <header class="navbar">
+                <div class="logo">
+                    <i data-lucide="activity" class="logo-icon"></i>
+                    <span>Finflow</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-secondary btn-sm" id="btn-theme-toggle">
+                        <i data-lucide="sun" class="icon-light"></i>
+                        <i data-lucide="moon" class="icon-dark"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm btn-go-dashboard">Acessar App</button>
+                </div>
+            </header>
+
+            <main class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i data-lucide="sparkles"></i> 100% Seguro & Client-Side
+                    </span>
+                    <h1 class="hero-title">
+                        Seus extratos bancários viram <span class="text-gradient">inteligência financeira</span> em segundos.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Faça upload do PDF de qualquer banco, visualize gráficos estilo Power BI, edite transações e interaja com um agente de IA local. Tudo rodando direto no seu navegador com privacidade total.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg btn-go-dashboard">
+                            Começar Agora <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="mockup-card glass">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="mockup-title">Finflow Dashboard</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-kpis">
+                                <div class="mockup-kpi">
+                                    <div class="label">Entradas</div>
+                                    <div class="value text-success">R$ 8.450,00</div>
+                                </div>
+                                <div class="mockup-kpi">
+                                    <div class="label">Saídas</div>
+                                    <div class="value text-danger">R$ 3.820,15</div>
+                                </div>
+                            </div>
+                            <div class="mockup-chart">
+                                <div class="mockup-bar" style="height: 60%"></div>
+                                <div class="mockup-bar" style="height: 40%"></div>
+                                <div class="mockup-bar" style="height: 80%"></div>
+                                <div class="mockup-bar" style="height: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <section class="features-section">
+                <h2 class="section-title">Por que usar o Finflow?</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass">
+                        <i data-lucide="shield-check" class="feature-icon text-success"></i>
+                        <h3>Privacidade Máxima</h3>
+                        <p>Nenhum dado é enviado para servidores. A leitura de PDF e o processamento de dados acontecem 100% localmente.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <i data-lucide="landmark" class="feature-icon text-primary"></i>
+                        <h3>Multi-Bancos</h3>
+                        <p>Suporte integrado para Nubank, Itaú, Bradesco, Santander, Inter, PicPay, C6 e Mercado Pago.</p>
+                    </div>
+                    <div class="feature-card glass">
+                        <i data-lucide="brain" class="feature-icon text-gradient-purple"></i>
+                        <h3>Agente de IA Integrado</h3>
+                        <p>Tire dúvidas sobre seus gastos, peça resumos ou solicite alterações de categorias conversando com o agente.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ================= DASHBOARD APP ================= -->
+        <section id="dashboard-page" class="view-section">
+            <!-- Sidebar / Nav -->
+            <aside class="sidebar glass">
+                <div class="sidebar-brand">
+                    <i data-lucide="activity" class="logo-icon text-gradient"></i>
+                    <span>Finflow</span>
+                </div>
+                <nav class="sidebar-menu">
+                    <button class="menu-item active" data-tab="tab-overview">
+                        <i data-lucide="layout-dashboard"></i> <span>Visão Geral</span>
+                    </button>
+                    <button class="menu-item" data-tab="tab-transactions">
+                        <i data-lucide="list-ordered"></i> <span>Transações</span>
+                    </button>
+                    <button class="menu-item" data-tab="tab-settings">
+                        <i data-lucide="settings"></i> <span>Configurações</span>
+                    </button>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn btn-secondary btn-block" id="btn-back-landing">
+                        <i data-lucide="arrow-left"></i> Voltar ao Início
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Dashboard Area -->
+            <main class="dashboard-content">
+                <!-- Top Header -->
+                <header class="dashboard-header">
+                    <div class="header-info">
+                        <h2 id="dashboard-title">Olá! Envie um extrato bancário.</h2>
+                        <p class="text-muted">Carregue um arquivo PDF para gerar os gráficos e relatórios.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary" id="btn-export-pdf" disabled>
+                            <i data-lucide="file-down"></i> Exportar PDF
+                        </button>
+                        <button class="btn btn-secondary theme-toggle-btn" id="btn-dashboard-theme">
+                            <i data-lucide="sun"></i>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- TAB: OVERVIEW (Power BI Mockup) -->
+                <div id="tab-overview" class="tab-content active">
+                    <!-- Upload Dropzone -->
+                    <div class="upload-zone glass" id="dropzone">
+                        <input type="file" id="pdf-file-input" accept="application/pdf" hidden>
+                        <i data-lucide="cloud-upload" class="upload-icon"></i>
+                        <h3>Arraste o PDF do extrato bancário aqui</h3>
+                        <p>ou clique para explorar seus arquivos</p>
+                        <span class="upload-hint">Suporta Nubank, Itaú, Santander, Bradesco, C6, Inter, PicPay, Mercado Pago</span>
+                        
+                        <!-- File Progress Indicator -->
+                        <div id="upload-progress" class="hidden">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-status">Lendo páginas do PDF...</span>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards (Hidden until load) -->
+                    <div class="kpi-grid hidden" id="kpi-section">
+                        <div class="kpi-card glass border-success">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Entradas</span>
+                                <i data-lucide="trending-up" class="text-success"></i>
+                            </div>
+                            <div class="kpi-value text-success" id="kpi-income">R$ 0,00</div>
+                            <div class="kpi-subtext" id="kpi-income-count">0 transações</div>
+                        </div>
+                        <div class="kpi-card glass border-danger">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total Saídas</span>
+                                <i data-lucide="trending-down" class="text-danger"></i>
+                            </div>
+                            <div class="kpi-value text-danger" id="kpi-expenses">R$ 0,00</div>
+                            <div class="kpi-subtext" id="kpi-expenses-count">0 transações</div>
+                        </div>
+                        <div class="kpi-card glass border-primary">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Saldo Consolidado</span>
+                                <i data-lucide="scale" class="text-primary"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-balance">R$ 0,00</div>
+                            <div class="kpi-subtext">Resultado do período</div>
+                        </div>
+                        <div class="kpi-card glass border-purple">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Principal Gasto</span>
+                                <i data-lucide="award" class="text-purple"></i>
+                            </div>
+                            <div class="kpi-value text-purple" id="kpi-top-category">-</div>
+                            <div class="kpi-subtext" id="kpi-top-category-val">R$ 0,00</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid (Hidden until load) -->
+                    <div class="charts-grid hidden" id="chart-section">
+                        <div class="chart-card glass">
+                            <h3>Gastos por Categoria</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-categories"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card glass">
+                            <h3>Evolução Diária (Saldo / Despesas)</h3>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-evolution"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: TRANSACTIONS -->
+                <div id="tab-transactions" class="tab-content">
+                    <div class="table-actions glass">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="search-transactions" placeholder="Buscar por descrição ou categoria...">
+                        </div>
+                        <div class="filters">
+                            <select id="filter-type" class="form-control">
+                                <option value="all">Todos os Tipos</option>
+                                <option value="income">Entradas (+)</option>
+                                <option value="expense">Saídas (-)</option>
+                            </select>
+                            <select id="filter-category" class="form-control">
+                                <option value="all">Todas as Categorias</option>
+                            </select>
+                            <button class="btn btn-secondary btn-sm" id="btn-add-transaction">
+                                <i data-lucide="plus"></i> Nova Transação
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container glass">
+                        <table id="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th class="text-right">Valor (R$)</th>
+                                    <th class="text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-list">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-5">
+                                        Carregue um arquivo de extrato para visualizar as transações.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB: SETTINGS -->
+                <div id="tab-settings" class="tab-content">
+                    <div class="settings-grid">
+                        <!-- Card: Gemini Config -->
+                        <div class="settings-card glass">
+                            <h3><i data-lucide="brain"></i> Inteligência Artificial (Gemini)</h3>
+                            <p class="text-muted mb-4">Insira sua chave de API do Gemini para ativar o agente de IA avançado. Sua chave é guardada localmente no navegador e nunca é transmitida para terceiros.</p>
+                            
+                            <div class="form-group">
+                                <label for="gemini-api-key">Gemini API Key</label>
+                                <div class="input-password-wrapper">
+                                    <input type="password" id="gemini-api-key" class="form-control" placeholder="AIzaSy...">
+                                    <button class="btn btn-secondary" id="btn-toggle-key-visibility">
+                                        <i data-lucide="eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="btn-save-settings">Salvar Configurações</button>
+                            <button class="btn btn-secondary" id="btn-clear-settings">Limpar Chave</button>
+                        </div>
+
+                        <!-- Card: Categories & Budgets -->
+                        <div class="settings-card glass">
+                            <h3><i data-lucide="tag"></i> Configurações de Categorias</h3>
+                            <p class="text-muted mb-4">Gerencie as categorias padrão da aplicação e defina limites de orçamento mensal para cada uma.</p>
+                            <div id="categories-settings-list" class="category-settings-container">
+                                <!-- Dynamic dynamic loading -->
+                            </div>
+                            <button class="btn btn-secondary btn-block mt-3" id="btn-reset-categories">
+                                <i data-lucide="refresh-cw"></i> Restaurar Padrões
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= FLOATING AI AGENT CHAT ================= -->
+    <div id="ai-chat-container" class="hidden">
+        <!-- Floating Button -->
+        <button id="btn-toggle-chat" class="chat-trigger-btn glass">
+            <i data-lucide="message-square-code"></i>
+            <span class="chat-badge hidden">!</span>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="glass hidden">
+            <div class="chat-header">
+                <div class="chat-agent-info">
+                    <i data-lucide="bot" class="agent-avatar"></i>
+                    <div>
+                        <h4>Assistente Finflow</h4>
+                        <span class="agent-status" id="agent-status-label">Agente Local (Offline)</span>
+                    </div>
+                </div>
+                <button id="btn-close-chat" class="chat-close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages-box">
+                <div class="message system-msg">
+                    Olá! Eu sou o assistente do Finflow. 
+                    <br><br>
+                    Posso ajudar você a analisar seus gastos. Tente me perguntar:
+                    <div class="quick-prompts">
+                        <button class="quick-prompt-btn">Qual meu maior gasto?</button>
+                        <button class="quick-prompt-btn">Resuma as despesas</button>
+                        <button class="quick-prompt-btn">Mude a categoria de Uber para Transporte</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Pergunte sobre seus gastos...">
+                <button id="btn-send-message" class="btn btn-primary btn-icon">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: TRANSACTION EDIT/ADD ================= -->
+    <div id="transaction-modal" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-title">Nova Transação</h3>
+                <button class="btn-close-modal" id="btn-modal-close"><i data-lucide="x"></i></button>
+            </div>
+            <form id="transaction-form" class="modal-body">
+                <input type="hidden" id="modal-tx-id">
+                
+                <div class="form-group">
+                    <label for="modal-tx-date">Data</label>
+                    <input type="date" id="modal-tx-date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-tx-description">Descrição</label>
+                    <input type="text" id="modal-tx-description" class="form-control" required placeholder="Ex: Supermercado Pão de Açúcar">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label for="modal-tx-type">Tipo</label>
+                        <select id="modal-tx-type" class="form-control" required>
+                            <option value="expense">Saída (Débito)</option>
+                            <option value="income">Entrada (Crédito)</option>
+                        </select>
+                    </div>
+                    <div class="form-group col">
+                        <label for="modal-tx-value">Valor (R$)</label>
+                        <input type="number" id="modal-tx-value" step="0.01" min="0.01" class="form-control" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-tx-category">Categoria</label>
+                    <select id="modal-tx-category" class="form-control" required>
+                        <!-- Dynamic categories -->
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/domain/transaction.js"></script>
+    <script src="js/domain/budget.js"></script>
+    <script src="js/services/storage.js"></script>
+    <script src="js/services/pdfParser.js"></script>
+    <script src="js/services/pdfExporter.js"></script>
+    <script src="js/services/agentService.js"></script>
+    <script src="js/ui/dashboardView.js"></script>
+    <script src="js/ui/tableView.js"></script>
+    <script src="js/ui/chatView.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

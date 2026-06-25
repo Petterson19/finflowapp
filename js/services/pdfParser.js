@@ -137,6 +137,11 @@ class PdfParserService {
     _parseLinesToTransactions(lines, bank, defaultYear, budgetInstance, storageInstance) {
         const transactions = [];
         
+        // Detecta se o documento é uma fatura de cartão de crédito
+        const textSample = lines.slice(0, 45).join(' ').toUpperCase();
+        const isCreditCard = (textSample.includes('FATURA') || textSample.includes('CARTÃO DE CRÉDITO') || textSample.includes('LIMITECARD') || textSample.includes('CARTAO DE CREDITO') || textSample.includes('CREDIT CARD')) && 
+                             !textSample.includes('EXTRATO CONTA') && !textSample.includes('CONTA CORRENTE') && !textSample.includes('SALDO EM CONTA');
+
         // Meses em português para extratos sem ano (ex: Nubank "25 MAI")
         const monthsPt = {
             'JAN': '01', 'FEV': '02', 'MAR': '03', 'ABR': '04', 'MAI': '05', 'JUN': '06',
@@ -215,24 +220,27 @@ class PdfParserService {
                         // Determina se é Entrada (Crédito) ou Saída (Débito)
                         const lineUpper = line.toUpperCase();
                         
-                        // Heurísticas baseadas em indicadores explícitos (C = Crédito, D = Débito, sinal de menos, sinal de mais)
-                        if (indicator === 'C' || rawValueStr.includes('+')) {
-                            type = 'income';
-                        } else if (indicator === 'D' || rawValueStr.includes('-')) {
-                            type = 'expense';
-                        } else {
-                            // Heurísticas de palavras-chave para depósitos e transferências de entrada
-                            const isIncomeKeyword = ['PIX RECEBIDO', 'TED RECEBIDA', 'DOC RECEBIDO', 'SALARIO', 'DEPÓSITO', 'DEPOSITO', 'RENDIMENTO', 'ESTORNO', 'RESGATE'].some(kw => lineUpper.includes(kw));
-                            if (isIncomeKeyword) {
+                        if (isCreditCard) {
+                            // Em faturas de cartão de crédito:
+                            // Valores com sinal negativo explícito, indicador C ou que contêm estorno/pagamento são créditos (entradas)
+                            const isRefund = lineUpper.includes('PAGAMENTO RECEBIDO') || lineUpper.includes('PAGAMENTO DE FATURA') || lineUpper.includes('ESTORNO') || lineUpper.includes('CREDITO DE CONFIANÇA') || lineUpper.includes('CRÉDITO DE CONFIANÇA');
+                            if (indicator === 'C' || rawValueStr.includes('+') || rawValueStr.includes('-') || isRefund) {
                                 type = 'income';
                             } else {
                                 type = 'expense';
                             }
-                        }
-
-                        // Se for fatura de cartão de crédito Nubank/Itaucard, quase tudo é expense (compra), exceto pagamentos
-                        if (bank === 'Nubank' && lineUpper.includes('PAGAMENTO RECEBIDO')) {
-                            type = 'income';
+                        } else {
+                            // Em extratos de conta corrente (default):
+                            // Se tiver sinal de menos explícito (-) ou indicador D, é débito (despesa)
+                            if (indicator === 'D' || rawValueStr.includes('-')) {
+                                type = 'expense';
+                            } else if (indicator === 'C' || rawValueStr.includes('+')) {
+                                // Se tiver sinal de mais (+) ou indicador C, é crédito (entrada)
+                                type = 'income';
+                            } else {
+                                // Se for extrato de conta e não tiver sinal negativo explícito, é crédito (entrada)
+                                type = 'income';
+                            }
                         }
 
                         // Ignora transações de saldo inicial/final
